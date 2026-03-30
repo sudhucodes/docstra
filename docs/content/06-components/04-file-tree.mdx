@@ -1,0 +1,111 @@
+---
+title: File Tree
+description: Visualize directory and file structures using the DocstraFileTree component.
+---
+
+The `DocstraFileTree` component lets you display a visual file and folder hierarchy inside your MDX files.
+
+## Setup
+
+First, import `DocstraFileTree` in your `mdx-components.tsx` file:
+
+```tsx copy title="mdx-components.tsx"
+import { defaultMdxComponents } from 'docstra/mdx';
+import { DocstraCodeBlock, DocstraFileTree } from 'docstra';
+
+export function getMDXComponents() {
+    return {
+        ...defaultMdxComponents,
+        code: DocstraCodeBlock,
+        DocstraFileTree,
+    };
+}
+```
+
+## Usage
+
+There are two ways to define the file tree: using the `data` prop or using `fromText`.
+
+---
+
+### Using `data` prop
+
+Pass a structured array of file/folder nodes:
+
+```tsx copy title="Example with data"
+<DocstraFileTree
+    data={[
+        {
+            name: 'app',
+            type: 'folder',
+            children: [
+                {
+                    name: 'docs',
+                    type: 'folder',
+                    children: [{ name: 'page.tsx', type: 'file' }]
+                }
+            ]
+        },
+        {
+            name: 'next.config.ts',
+            type: 'file'
+        }
+    ]}
+/>
+```
+
+### Output
+
+<DocstraFileTree
+    data={[
+        {
+            name: 'app',
+            type: 'folder',
+            children: [
+                {
+                    name: 'docs',
+                    type: 'folder',
+                    children: [{ name: 'page.tsx', type: 'file' }]
+                }
+            ]
+        },
+        {
+            name: 'next.config.ts',
+            type: 'file'
+        }
+    ]}
+/>
+
+---
+
+### Using `fromText`
+
+Pass a plain-text indented tree string for a quicker authoring experience:
+
+```tsx copy title="Example with fromText"
+<DocstraFileTree
+    fromText={`
+app/
+    docs/
+        page.tsx
+next.config.ts
+`}
+/>
+```
+
+> Folders are denoted by a trailing `/`. Files are written normally.
+
+<Callout type="info">Make sure your tab size is **4 spaces**. Otherwise the tree will not render properly.</Callout>
+
+---
+
+## Props
+
+| Prop | Type | Description |
+| :--- | :--- | :---------- |
+| `data` | `FileTreeNode[]` | A structured array of file/folder nodes |
+| `fromText` | `string` | A plain-text indented string representing the tree |
+
+<Callout type="warning">
+  Only one of `data` or `fromText` should be provided at a time.
+</Callout>
